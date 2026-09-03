@@ -141,6 +141,8 @@ type SecurityHeadersConfig struct {
 	PermissionsPolicy   string
 }
 
+const cspSelf = "'self'"
+
 // DefaultSecurityHeadersConfig returns sensible defaults.
 func DefaultSecurityHeadersConfig() SecurityHeadersConfig {
 	return SecurityHeadersConfig{
@@ -150,15 +152,15 @@ func DefaultSecurityHeadersConfig() SecurityHeadersConfig {
 		HSTSPreload:           false,
 		CSPEnabled:            true,
 		CSPDirectives: map[string]string{
-			"default-src":     "'self'",
-			"script-src":      "'self'",
-			"style-src":       "'self' 'unsafe-inline'",
-			"img-src":         "'self' data: https:",
-			"font-src":        "'self'",
+			"default-src":     cspSelf,
+			"script-src":      cspSelf,
+			"style-src":       cspSelf + " 'unsafe-inline'",
+			"img-src":         cspSelf + " data: https:",
+			"font-src":        cspSelf,
 			"object-src":      "'none'",
 			"frame-ancestors": "'none'",
-			"base-uri":        "'self'",
-			"form-action":     "'self'",
+			"base-uri":        cspSelf,
+			"form-action":     cspSelf,
 		},
 		XFrameOptions:       "DENY",
 		XContentTypeOptions: true,

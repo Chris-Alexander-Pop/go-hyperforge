@@ -150,7 +150,7 @@ func (t *Trainer) StartJob(ctx context.Context, cfg training.JobConfig) (*traini
 }
 
 func buildArgs(hyperparams map[string]interface{}) []string {
-	args := make([]string, 0)
+	args := make([]string, 0, len(hyperparams))
 	for k, v := range hyperparams {
 		args = append(args, fmt.Sprintf("--%s=%v", k, v))
 	}

@@ -1,80 +1,107 @@
+# golangci-lint v2 config. v1.64.8 cannot load Go 1.25+ stdlib export-data v4.
+version: "2"
+
 run:
-  timeout: 10m
   tests: false
 
 linters:
   enable:
-    - errcheck
-    - gosimple
-    - govet
-    - ineffassign
-    - staticcheck
-    - typecheck
-    - unused
-    - gofmt
-    - goimports
-    - misspell
-    - revive
-    - gocyclo
     - goconst
     - gocritic
-    - unconvert
+    - gocyclo
+    - misspell
     - nakedret
     - prealloc
-
-linters-settings:
-  gocyclo:
-    # Large adapter/state-machine helpers exceed 20 without being unreadable.
-    min-complexity: 30
-  goconst:
-    min-len: 3
-    min-occurrences: 4
-  revive:
-    severity: warning
+    - revive
+    - unconvert
+  settings:
+    goconst:
+      min-len: 3
+      min-occurrences: 4
+      # v1.64.8 did not count map keys; goconst 1.11.0 does unless ignored.
+      ignore-map-keys: true
+    govet:
+      # Go 1.26+ modernize analyzer; not in the v1.64.8 CI pin.
+      disable:
+        - inline
+    gocritic:
+      disabled-checks:
+        - whyNoLint
+        - wrapperFunc
+        - hugeParam
+        - paramTypeCombine
+        - unnamedResult
+        - captLocal
+        - builtinShadow
+        - commentedOutCode
+        - ifElseChain
+        - nestingReduce
+        - emptyStringTest
+        - rangeValCopy
+        - octalLiteral
+        - assignOp
+        - emptyFallthrough
+        - typeAssertChain
+        - valSwap
+        - appendAssign
+        - sprintfQuotedString
+        - elseif
+        - builtinShadowDecl
+        - httpNoBody
+        - equalFold
+        - preferFprint
+        - deferInLoop
+        - importShadow
+        - deprecatedComment
+      enabled-tags:
+        - diagnostic
+        - experimental
+        - opinionated
+        - performance
+        - style
+    gocyclo:
+      # Large adapter/state-machine helpers exceed 20 without being unreadable.
+      min-complexity: 30
+    revive:
+      severity: warning
+      rules:
+        - name: exported
+          disabled: true
+        - name: package-comments
+          disabled: false
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
     rules:
-      - name: exported
-        disabled: true
-      - name: package-comments
-        disabled: false
-  gocritic:
-    enabled-tags:
-      - diagnostic
-      - experimental
-      - opinionated
-      - performance
-      - style
-    disabled-checks:
-      - whyNoLint
-      - wrapperFunc
-      - hugeParam
-      - paramTypeCombine
-      - unnamedResult
-      - captLocal
-      - builtinShadow
-      - commentedOutCode
-      - ifElseChain
-      - nestingReduce
-      - emptyStringTest
-      - rangeValCopy
-      - octalLiteral
-      - assignOp
-      - emptyFallthrough
-      - typeAssertChain
-      - valSwap
-      - appendAssign
-      - sprintfQuotedString
-      - elseif
-      - builtinShadowDecl
-      - httpNoBody
-      - equalFold
-      - preferFprint
-      - deferInLoop
+      # Third-party SDK deprecations we still need until EndpointSlice/credential APIs migrate.
+      - linters:
+          - staticcheck
+        text: "SA1019:"
+      # staticcheck 0.8 (golangci-lint v2.13) added QF* style quickfixes
+      # that v1.64.8's gosimple pin did not fail CI on.
+      - linters:
+          - staticcheck
+        text: "QF1"
+      # Signature stability for public helpers outweighs unused-result noise.
+      - linters:
+          - unparam
+        path: ".*"
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
 
-issues:
-  exclude-rules:
-    # Third-party SDK deprecations we still need until EndpointSlice/credential APIs migrate.
-    - linters: [staticcheck]
-      text: "SA1019:"
-    # Signature stability for public helpers outweighs unused-result noise.
-    - linters: [unparam]
-      path: ".*"
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$

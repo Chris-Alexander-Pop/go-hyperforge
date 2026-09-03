@@ -21,11 +21,8 @@ func New(sparkHome string) *Client {
 
 // SubmitJar submits a generic jar job via spark-submit.
 func (c *Client) SubmitJar(ctx context.Context, jarPath, class string, args ...string) ([]byte, error) {
-	cmdArgs := []string{
-		"--class", class,
-		"--master", c.Master,
-		jarPath,
-	}
+	cmdArgs := make([]string, 0, 5+len(args))
+	cmdArgs = append(cmdArgs, "--class", class, "--master", c.Master, jarPath)
 	cmdArgs = append(cmdArgs, args...)
 
 	cmd := exec.CommandContext(ctx, c.SparkHome+"/bin/spark-submit", cmdArgs...)
@@ -34,10 +31,8 @@ func (c *Client) SubmitJar(ctx context.Context, jarPath, class string, args ...s
 
 // SubmitPython submits a python script via spark-submit.
 func (c *Client) SubmitPython(ctx context.Context, scriptPath string, args ...string) ([]byte, error) {
-	cmdArgs := []string{
-		"--master", c.Master,
-		scriptPath,
-	}
+	cmdArgs := make([]string, 0, 3+len(args))
+	cmdArgs = append(cmdArgs, "--master", c.Master, scriptPath)
 	cmdArgs = append(cmdArgs, args...)
 
 	cmd := exec.CommandContext(ctx, c.SparkHome+"/bin/spark-submit", cmdArgs...)

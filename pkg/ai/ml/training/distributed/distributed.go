@@ -118,7 +118,8 @@ func DefaultTorchElastic(gpus int) TorchElasticConfig {
 
 // BuildCommand generates the torchrun command args.
 func (c TorchElasticConfig) BuildCommand(script string, scriptArgs ...string) []string {
-	args := []string{
+	args := make([]string, 0, 9+len(scriptArgs))
+	args = append(args,
 		"-m", "torch.distributed.run",
 		fmt.Sprintf("--nnodes=%d", c.NNodes),
 		fmt.Sprintf("--nproc_per_node=%d", c.NProcPerNode),
@@ -127,7 +128,6 @@ func (c TorchElasticConfig) BuildCommand(script string, scriptArgs ...string) []
 		fmt.Sprintf("--rdzv_endpoint=%s", c.RDZVEpt),
 		fmt.Sprintf("--max_restarts=%d", c.MaxRestarts),
 		script,
-	}
-	args = append(args, scriptArgs...)
-	return args
+	)
+	return append(args, scriptArgs...)
 }

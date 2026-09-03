@@ -259,7 +259,7 @@ func (e *Engine) buildFilters(filters []search.Filter) string {
 			filterStr = fmt.Sprintf("%s <= %v", f.Field, f.Value)
 		case search.FilterOperatorIn:
 			if arr, ok := f.Value.([]interface{}); ok {
-				var vals []string
+				vals := make([]string, 0, len(arr))
 				for _, v := range arr {
 					vals = append(vals, fmt.Sprintf("%s:%v", f.Field, v))
 				}

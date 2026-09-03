@@ -320,7 +320,7 @@ func encodeMessage(m *Message) ([]byte, error) {
 	if tkl > 8 {
 		return nil, errors.InvalidArgument("token too long", nil)
 	}
-	hdr := make([]byte, 4)
+	hdr := make([]byte, 4, 4+len(m.Token))
 	// Ver=1 | Type | TKL
 	hdr[0] = (1 << 6) | (byte(m.Type&0x3) << 4) | byte(tkl&0xf)
 	hdr[1] = byte(m.Code)

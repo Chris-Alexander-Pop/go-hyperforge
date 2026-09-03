@@ -355,7 +355,7 @@ func (m *Manager) GetTargetHealth(ctx context.Context, poolID string) ([]*loadba
 }
 
 func (m *Manager) AddRule(ctx context.Context, listenerID string, rule loadbalancer.Rule) (*loadbalancer.Rule, error) {
-	conditions := make([]types.RuleCondition, 0)
+	conditions := make([]types.RuleCondition, 0, len(rule.Conditions))
 	for _, c := range rule.Conditions {
 		conditions = append(conditions, types.RuleCondition{
 			Field:  aws.String(c.Field),

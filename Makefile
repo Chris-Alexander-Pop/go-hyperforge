@@ -41,7 +41,7 @@ vet:
 # Run staticcheck (install with: go install honnef.co/go/tools/cmd/staticcheck@latest)
 lint:
 	@echo "🔍 Running golangci-lint..."
-	@$$(go env GOPATH)/bin/golangci-lint run ./... || (echo "💡 Install golangci-lint: go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest" && exit 1)
+	@$$(go env GOPATH)/bin/golangci-lint run --timeout=10m || (echo "💡 Install golangci-lint: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.13.2" && exit 1)
 	@echo "✅ golangci-lint passed"
 
 # Build all packages (verifies compilation)
@@ -102,7 +102,7 @@ tidy:
 install-tools:
 	@echo "📦 Installing development tools..."
 	go install honnef.co/go/tools/cmd/staticcheck@latest
-	go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.13.2
 	@echo "✅ Tools installed"
 
 # Install git hooks

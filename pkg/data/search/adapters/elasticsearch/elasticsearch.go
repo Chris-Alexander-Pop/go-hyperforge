@@ -338,7 +338,7 @@ func (e *Engine) buildSearchQuery(q search.Query) map[string]interface{} {
 
 	// Sorting
 	if len(q.Sort) > 0 {
-		var sorts []interface{}
+		sorts := make([]interface{}, 0, len(q.Sort))
 		for _, s := range q.Sort {
 			order := "asc"
 			if s.Descending {

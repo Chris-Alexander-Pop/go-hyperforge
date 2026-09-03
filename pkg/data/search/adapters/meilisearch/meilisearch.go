@@ -167,7 +167,7 @@ func (e *Engine) Search(ctx context.Context, indexName string, query search.Quer
 
 	// Build sort
 	if len(query.Sort) > 0 {
-		var sorts []string
+		sorts := make([]string, 0, len(query.Sort))
 		for _, s := range query.Sort {
 			order := "asc"
 			if s.Descending {

@@ -76,8 +76,8 @@ type Match struct {
 }
 
 func (m *Matcher) FindAll(text string) []Match {
-	var matches []Match
 	curr := m.root
+	matches := make([]Match, 0, len(curr.outputs)*len(text))
 
 	for i, r := range text {
 		for curr != nil {
