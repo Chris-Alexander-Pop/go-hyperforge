@@ -5,15 +5,17 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/chris-alexander-pop/go-hyperforge.svg)](https://pkg.go.dev/github.com/chris-alexander-pop/go-hyperforge)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**Production-ready Go libraries for building distributed systems. 34 packages, 67 microservices, zero boilerplate.**
+**Go monorepo of storage, resilience, and concurrency libraries, plus HTTP service scaffolds.**
+
+**Status:** The `services/` layer is scaffolding backed by in-memory adapters. The developed parts are `pkg/storage/blob`, `pkg/resilience`, and `pkg/concurrency`.
 
 ---
 
 ## 📂 Project Structure
 
 ```
-├── pkg/           # Reusable libraries (34 packages)
-├── services/      # Microservices (67 runnable: identity + communication + commerce + platform)
+├── pkg/           # Reusable libraries
+├── services/      # HTTP service scaffolds (in-memory adapters)
 ├── templates/     # Service starters
 └── docs/          # Documentation
 ```
