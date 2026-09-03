@@ -76,12 +76,12 @@ func (h *HybridKEM) KeyGen() (HybridPublicKey, HybridPrivateKey, error) {
 	}
 
 	return HybridPublicKey{
-		Classical: classicPub,
-		PQ:        pqPub,
-	}, HybridPrivateKey{
-		Classical: classicPriv,
-		PQ:        pqPriv,
-	}, nil
+			Classical: classicPub,
+			PQ:        pqPub,
+		}, HybridPrivateKey{
+			Classical: classicPriv,
+			PQ:        pqPriv,
+		}, nil
 }
 
 // Encapsulate creates a shared secret using both KEMs.

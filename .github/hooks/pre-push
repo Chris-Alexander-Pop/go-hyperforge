@@ -26,9 +26,12 @@ NC='\033[0m' # No Color
 # Track if we have failures
 FAILED=0
 
-# 1. Check formatting (CI uses gofmt -l, not gofmt -w)
-echo "📋 Checking formatting with gofmt -l..."
-UNFORMATTED=$(gofmt -l .)
+# 1. Check formatting (CI uses gofmt -l from the go.mod toolchain, not gofmt -w)
+# Host gofmt (Go 1.27 here) disagrees with go1.25.5 on composite literals.
+echo "📋 Checking formatting with gofmt -l (go.mod toolchain)..."
+MOD_GO=$(go list -m -f '{{.GoVersion}}')
+GOFMT="$(GOTOOLCHAIN=go${MOD_GO} go env GOROOT)/bin/gofmt"
+UNFORMATTED=$("$GOFMT" -l .)
 if [ -n "$UNFORMATTED" ]; then
     echo -e "${RED}❌ The following files are not formatted correctly:${NC}"
     echo "$UNFORMATTED"

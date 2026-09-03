@@ -14,18 +14,19 @@ down:
 # Code Quality
 # ============================================================================
 
-# Format all Go files
+# Format all Go files using the go.mod toolchain (matches CI gofmt -l).
 fmt:
 	@echo "🔧 Formatting code..."
-	@gofmt -w .
+	@GOFMT="$$(GOTOOLCHAIN=go$$(go list -m -f '{{.GoVersion}}') go env GOROOT)/bin/gofmt"; "$$GOFMT" -w .
 	@echo "✅ Formatting complete"
 
 # Check formatting without modifying files
 fmt-check:
 	@echo "🔍 Checking formatting..."
-	@if [ -n "$$(gofmt -l .)" ]; then \
+	@GOFMT="$$(GOTOOLCHAIN=go$$(go list -m -f '{{.GoVersion}}') go env GOROOT)/bin/gofmt"; \
+	if [ -n "$$("$$GOFMT" -l .)" ]; then \
 		echo "❌ The following files need formatting:"; \
-		gofmt -l .; \
+		"$$GOFMT" -l .; \
 		echo ""; \
 		echo "Run 'make fmt' to fix."; \
 		exit 1; \

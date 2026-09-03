@@ -95,13 +95,6 @@ linters:
       - builtin$
       - examples$
 
-formatters:
-  enable:
-    - gofmt
-    - goimports
-  exclusions:
-    generated: lax
-    paths:
-      - third_party$
-      - builtin$
-      - examples$
+# Formatters are intentionally unset. CI's `gofmt -l .` uses the go.mod
+# toolchain (1.25.5); golangci-lint v2.13.2's bundled go/format is newer
+# and disagrees on composite-literal indentation in pqc.go.
